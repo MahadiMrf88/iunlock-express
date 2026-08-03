@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; padding: 20px; }
+        h2 { color: #38bdf8; display: flex; justify-content: space-between; }
+        button { background: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e293b; }
+        th, td { border: 1px solid #334155; padding: 12px; text-align: left; }
+        th { background: #334155; color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <h2>
+        <span>🚀 Customer Orders</span>
+        <div>
+            <button onclick="sendTestOrder()" style="background:#22c55e;">+ Add Test Order</button>
+            <button onclick="fetchOrders()">🔄 Refresh</button>
+        </div>
+    </h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>IMEI</th>
+                <th>Phone</th>
+                <th>TrxID</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="ordersTable">
+            <tr><td colspan="5">Loading...</td></tr>
+        </tbody>
+    </table>
+
+    <script>
+        async function fetchOrders() {
+            try {
+                const res = await fetch('/api/orders');
+                const data = await res.json();
+                const tbody = document.getElementById('ordersTable');
+                
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No orders found yet.</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = data.map(o => `
+                    <tr>
+                        <td><b>${o.model}</b></td>
+                        <td>${o.imei}</td>
+                        <td>${o.phone}</td>
+                        <td>${o.trxId}</td>
+                        <td><b style="color: #facc15">${o.status}</b></td>
+                    </tr>
+                `).join('');
+            } catch(err) {
+                console.error(err);
+            }
+        }
+
+        async function sendTestOrder() {
+            await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: 'iPhone 13 Pro',
+                    imei: '123456789012345',
+                    phone: '01712345678',
+                    trxId: 'TEST12345'
+                })
+            });
+            alert('✅ Test order added!');
+            fetchOrders();
+        }
+
+        fetchOrders();
+    </script>
+</body>
+</html>

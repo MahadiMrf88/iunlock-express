@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iUnlock Express - Apple iCloud Unlock Services</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .bg-overlay {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body id="dynamicBody" class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-white bg-overlay relative">
+    
+    <!-- Glowing Dark Overlay -->
+    <div class="fixed inset-0 bg-slate-950/85 backdrop-blur-lg -z-10"></div>
+
+    <!-- Header / Navbar (Responsive with Hamburger Menu) -->
+    <nav class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 flex items-center gap-2">
+                <i class="fa-brands fa-apple text-xl sm:text-2xl text-cyan-400"></i> iUnlock Express
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-300 hover:text-white text-xl p-1.5 focus:outline-none">
+                <i id="menuIcon" class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Desktop Navigation Buttons -->
+            <div class="hidden md:flex items-center gap-3">
+                <button onclick="openDashboardModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-gauge-high"></i> Dashboard
+                </button>
+                <button onclick="openAuthModal('login')" class="text-xs sm:text-sm text-slate-300 hover:text-white font-semibold px-3 py-2 transition">
+                    Sign In
+                </button>
+                <button onclick="openAuthModal('register')" class="text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-500/20">
+                    Get Started
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/80 bg-slate-900/95 backdrop-blur-xl px-4 py-4 space-y-3 shadow-2xl">
+            <button onclick="openDashboardModal(); toggleMobileMenu();" class="w-full text-left text-xs bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-semibold px-4 py-2.5 rounded-xl transition flex items-center justify-between">
+                <span><i class="fa-solid fa-gauge-high mr-2"></i> Dashboard</span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="openAuthModal('login'); toggleMobileMenu();" class="w-full text-xs text-center border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-300 font-semibold py-2.5 rounded-xl transition">
+                    Sign In
+                </button>
+                <button onclick="openAuthModal('register'); toggleMobileMenu();" class="w-full text-xs text-center bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 text-white font-bold py-2.5 rounded-xl transition shadow-lg shadow-cyan-500/20">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto py-10 px-4 text-center">
+        <span class="text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-4 py-1.5 rounded-full font-bold inline-block mb-4 backdrop-blur-sm shadow-inner">
+            ⚡ Clean / Lost Mode Supported
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 leading-tight text-white drop-shadow">
+            iPhone XR - 17 Pro Max <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400">Official iCloud Unlock</span>
+        </h1>
+        <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mb-6 leading-relaxed">
+            Check exact official model prices, sign in to your dashboard, and submit unlocking orders with live status sync.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="openOrderModal()" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-xl shadow-cyan-500/25 transition transform active:scale-95">
+                Submit IMEI Order <i class="fa-solid fa-unlock ml-1.5"></i>
+            </button>
+            <a href="#models" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-700/80 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm transition backdrop-blur-sm text-slate-200">
+                View All Model Prices
+            </a>
+        </div>
+    </section>
+
+    <!-- Interactive Dynamic Price Selector & Device Preview -->
+    <section class="max-w-xl mx-auto py-4 px-4 w-full">
+        <div class="bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 text-center shadow-2xl backdrop-blur-xl">
+            <h4 class="font-extrabold text-white text-base mb-1">Instant Model Price & Preview</h4>
+            <p class="text-xs text-slate-400 mb-4">Select exact model to preview device & verify unlocking charge</p>
+            
+            <select id="modelSelector" onchange="updatePhonePreview()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-cyan-300 font-medium focus:outline-none focus:border-cyan-400 transition">
+                <option value="">-- Select iPhone Model --</option>
+                <option value="xr" data-price="৳10,000" data-img="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=300&q=80">iPhone XR : ৳10,000</option>
+                <option value="11" data-price="৳10,399" data-img="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=300&q=80">iPhone 11 : ৳10,399</option>
+                <option value="11pro" data-price="৳12,000" data-img="https://images.unsplash.com/photo-1573148195900-7845dcb9b127?auto=format&fit=crop&w=300&q=80">iPhone 11 Pro : ৳12,000</option>
+                <option value="11pm" data-price="৳13,500" data-img="https://images.unsplash.com/photo-1573148195900-7845dcb9b127?auto=format&fit=crop&w=300&q=80">iPhone 11 Pro Max : ৳13,500</option>
+                <option value="12m" data-price="৳11,000" data-img="https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=300&q=80">iPhone 12 Mini : ৳11,000</option>
+                <option value="12" data-price="৳13,500" data-img="https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=300&q=80">iPhone 12 : ৳13,500</option>
+                <option value="12pro" data-price="৳15,000" data-img="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=300&q=80">iPhone 12 Pro : ৳15,000</option>
+                <option value="12pm" data-price="৳18,000" data-img="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=300&q=80">iPhone 12 Pro Max : ৳18,000</option>
+                <option value="13m" data-price="৳13,000" data-img="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=300&q=80">iPhone 13 Mini : ৳13,000</option>
+                <option value="13" data-price="৳15,500" data-img="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=300&q=80">iPhone 13 : ৳15,500</option>
+                <option value="13pro" data-price="৳16,500" data-img="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=300&q=80">iPhone 13 Pro : ৳16,500</option>
+                <option value="13pm" data-price="৳20,000" data-img="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=300&q=80">iPhone 13 Pro Max : ৳20,000</option>
+                <option value="14" data-price="৳18,000" data-img="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=300&q=80">iPhone 14 : ৳18,000</option>
+                <option value="14plus" data-price="৳21,000" data-img="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=300&q=80">iPhone 14 Plus : ৳21,000</option>
+                <option value="14pro" data-price="৳23,000" data-img="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=300&q=80">iPhone 14 Pro : ৳23,000</option>
+                <option value="14pm" data-price="৳25,000" data-img="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=300&q=80">iPhone 14 Pro Max : ৳25,000</option>
+                <option value="15" data-price="৳24,000" data-img="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=300&q=80">iPhone 15 : ৳24,000</option>
+                <option value="15plus" data-price="৳25,000" data-img="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=300&q=80">iPhone 15 Plus : ৳25,000</option>
+                <option value="15pro" data-price="৳27,000" data-img="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=300&q=80">iPhone 15 Pro : ৳27,000</option>
+                <option value="15pm" data-price="৳30,000" data-img="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=300&q=80">iPhone 15 Pro Max : ৳30,000</option>
+                <option value="16" data-price="৳25,000" data-img="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=300&q=80">iPhone 16 : ৳25,000</option>
+                <option value="16plus" data-price="৳30,000" data-img="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=300&q=80">iPhone 16 Plus : ৳30,000</option>
+                <option value="16p" data-price="৳35,000" data-img="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=300&q=80">iPhone 16 Pro / Pro Max : ৳35,000</option>
+                <option value="17" data-price="৳38,000" data-img="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=300&q=80">iPhone 17 : ৳38,000</option>
+                <option value="17air" data-price="৳39,000" data-img="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=300&q=80">iPhone 17 Air / Plus : ৳39,000</option>
+                <option value="17pro" data-price="৳40,000" data-img="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=300&q=80">iPhone 17 Pro : ৳40,000</option>
+                <option value="17pm" data-price="৳42,000" data-img="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=300&q=80">iPhone 17 Pro Max : ৳42,000</option>
+            </select>
+
+            <!-- Dynamic Model Preview Box -->
+            <div id="previewCard" class="hidden mt-4 bg-slate-950/90 border border-cyan-500/40 rounded-xl p-4 flex items-center gap-4 text-left shadow-lg">
+                <img id="previewImg" src="" alt="Device Preview" class="w-20 h-20 object-cover rounded-lg border border-slate-700 shadow-md">
+                <div>
+                    <h5 id="previewTitle" class="text-sm font-bold text-white"></h5>
+                    <p class="text-xs text-slate-400 mt-0.5">Official iCloud Removal Service</p>
+                    <p id="previewPrice" class="text-cyan-400 font-extrabold text-sm mt-1"></p>
+                </div>
+            </div>
+
+            <button onclick="openOrderModal()" class="w-full mt-4 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                Proceed To Order &rarr;
+            </button>
+        </div>
+    </section>
+
+    <!-- Detailed Models Grid Section -->
+    <section id="models" class="max-w-6xl mx-auto py-6 px-4">
+        <div class="text-center mb-8">
+            <h3 class="text-xl sm:text-2xl font-black text-cyan-400 drop-shadow">Official Price List</h3>
+            <p class="text-xs text-slate-300 mt-1">iCloud Status: Clean / Lost Supported</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Price Cards... (XR to 17 Series) -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                    <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                    <h4 class="font-bold text-white text-sm">iPhone XR & 11 Series</h4>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone XR</span> <span class="font-bold text-cyan-400">৳10,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 11</span> <span class="font-bold text-cyan-400">৳10,399</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 11 Pro</span> <span class="font-bold text-cyan-400">৳12,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 11 Pro Max</span> <span class="font-bold text-cyan-400">৳13,500</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                    <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                    <h4 class="font-bold text-white text-sm">iPhone 12 Series</h4>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 12 Mini</span> <span class="font-bold text-cyan-400">৳11,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 12</span> <span class="font-bold text-cyan-400">৳13,500</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 12 Pro</span> <span class="font-bold text-cyan-400">৳15,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 12 Pro Max</span> <span class="font-bold text-cyan-400">৳18,000</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                    <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                    <h4 class="font-bold text-white text-sm">iPhone 13 Series</h4>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 13 Mini</span> <span class="font-bold text-cyan-400">৳13,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 13</span> <span class="font-bold text-cyan-400">৳15,500</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 13 Pro</span> <span class="font-bold text-cyan-400">৳16,500</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 13 Pro Max</span> <span class="font-bold text-cyan-400">৳20,000</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                    <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                    <h4 class="font-bold text-white text-sm">iPhone 14 Series</h4>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 14</span> <span class="font-bold text-cyan-400">৳18,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 14 Plus</span> <span class="font-bold text-cyan-400">৳21,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 14 Pro</span> <span class="font-bold text-cyan-400">৳23,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 14 Pro Max</span> <span class="font-bold text-cyan-400">৳25,000</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                    <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                    <h4 class="font-bold text-white text-sm">iPhone 15 Series</h4>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 15</span> <span class="font-bold text-cyan-400">৳24,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 15 Plus</span> <span class="font-bold text-cyan-400">৳25,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 15 Pro</span> <span class="font-bold text-cyan-400">৳27,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 15 Pro Max</span> <span class="font-bold text-cyan-400">৳30,000</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/70 border border-cyan-500/40 rounded-2xl p-5 hover:border-cyan-400 transition backdrop-blur-md shadow-lg shadow-cyan-500/10">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen text-cyan-400 text-lg"></i>
+                        <h4 class="font-bold text-white text-sm">iPhone 16 & 17 Series</h4>
+                    </div>
+                    <span class="text-[10px] bg-cyan-500/20 text-cyan-300 font-semibold px-2 py-0.5 rounded">NEW</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300 divide-y divide-slate-800/60">
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 16 Pro Max</span> <span class="font-bold text-cyan-400">৳35,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 17</span> <span class="font-bold text-cyan-400">৳38,000</span></li>
+                    <li class="pt-1.5 flex justify-between"><span>iPhone 17 Pro Max</span> <span class="font-bold text-cyan-400">৳42,000</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Support Button -->
+    <a href="https://wa.me/8801700000000" target="_blank" class="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full p-3.5 shadow-2xl flex items-center gap-2 transition transform hover:scale-105 group border border-emerald-400/50">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="text-xs font-bold max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out pr-1">Live Support</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 text-center py-6 text-xs text-slate-400 backdrop-blur">
+        &copy; 2026 iUnlock Express. All rights reserved.
+    </footer>
+
+    <!-- User Dashboard Modal -->
+    <div id="dashboardModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDashboardModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Dashboard Header -->
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-5">
+                <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-lg border border-cyan-500/30">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white">Client Dashboard</h4>
+                    <p class="text-xs text-slate-400">Manage orders and live unlock tracking</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-400">Total Orders</p>
+                    <p class="text-lg font-black text-cyan-400 mt-0.5">02</p>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-400">Processing</p>
+                    <p class="text-lg font-black text-amber-400 mt-0.5">01</p>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-400">Completed</p>
+                    <p class="text-lg font-black text-emerald-400 mt-0.5">01</p>
+                </div>
+            </div>
+
+            <!-- Orders Table / List -->
+            <h5 class="text-xs font-bold text-slate-300 mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> Recent Unlock Orders
+            </h5>
+            
+            <div class="space-y-3">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white">iPhone 14 Pro Max</span>
+                            <span class="text-[10px] bg-amber-500/20 text-amber-300 font-semibold px-2 py-0.5 rounded border border-amber-500/30">In Progress</span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-mono mt-1">IMEI: 352012984712304</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <p class="text-xs font-bold text-cyan-400">৳25,000</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Est. Time: 24-48 Hours</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white">iPhone 12</span>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-500/30">Unlocked</span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-mono mt-1">IMEI: 356891029384756</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <p class="text-xs font-bold text-cyan-400">৳13,500</p>
+                        <p class="text-[10px] text-emerald-400 mt-0.5"><i class="fa-solid fa-circle-check"></i> Success</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal Popup -->
+    <div id="authModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 relative shadow-2xl">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex border-b border-slate-800 mb-6">
+                <button id="loginTabBtn" onclick="switchTab('login')" class="flex-1 py-2 font-bold text-sm border-b-2 border-cyan-400 text-cyan-400">
+                    Sign In
+                </button>
+                <button id="registerTabBtn" onclick="switchTab('register')" class="flex-1 py-2 font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                    Create Account
+                </button>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+                    <input type="email" required placeholder="name@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 font-bold py-2.5 rounded-xl text-sm transition">
+                    Sign In
+                </button>
+            </form>
+
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+                    <input type="text" required placeholder="John Doe" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+                    <input type="email" required placeholder="name@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 font-bold py-2.5 rounded-xl text-sm transition">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Submission Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-cyan-500/40 w-full max-w-md rounded-2xl p-6 relative shadow-2xl">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-4">
+                <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-unlock-keyhole text-cyan-400"></i> Submit Unlock Order
+                </h4>
+                <p class="text-xs text-slate-400 mt-0.5">Enter exact 15-digit IMEI for processing</p>
+            </div>
+
+            <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">15-Digit IMEI Number</label>
+                    <input type="text" id="imeiInput" required maxlength="15" minlength="15" pattern="[0-9]{15}" placeholder="352012345678901" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-cyan-300 font-mono focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">iCloud Lock Mode</label>
+                    <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+                        <option value="clean">Clean Mode (Recommended)</option>
+                        <option value="lost">Lost / Erased Mode</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Contact Phone / WhatsApp</label>
+                    <input type="tel" required placeholder="01700000000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 font-bold py-2.5 rounded-xl text-sm transition shadow-lg shadow-cyan-500/20">
+                    Proceed To Payment &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Step 4: Payment Gateway Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-lg rounded-2xl p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-5">
+                <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-wallet text-emerald-400"></i> Checkout & Payment Gateway
+                </h4>
+                <p class="text-xs text-slate-400 mt-0.5">Select preferred payment method to complete order</p>
+            </div>
+
+            <!-- Payment Method Selectors -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+                <button onclick="selectPaymentMethod('bkash')" id="btn-bkash" class="pay-method-btn border border-pink-500/50 bg-pink-500/10 text-pink-300 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-mobile-retro text-base"></i> bKash
+                </button>
+                <button onclick="selectPaymentMethod('nagad')" id="btn-nagad" class="pay-method-btn border border-slate-800 bg-slate-950 text-slate-400 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-building-columns text-base"></i> Nagad
+                </button>
+                <button onclick="selectPaymentMethod('rocket')" id="btn-rocket" class="pay-method-btn border border-slate-800 bg-slate-950 text-slate-400 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-paper-plane text-base"></i> Rocket
+                </button>
+                <button onclick="selectPaymentMethod('usdt')" id="btn-usdt" class="pay-method-btn border border-slate-800 bg-slate-950 text-slate-400 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1">
+                    <i class="fa-brands fa-bitcoin text-base"></i> Crypto (USDT)
+                </button>
+            </div>
+
+            <!-- Instructions Box -->
+            <div id="paymentInstructions" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 mb-5 space-y-1.5">
+                <p class="font-bold text-pink-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> bKash Payment Instructions:</p>
+                <p>1. Go to your bKash Mobile Menu or App</p>
+                <p>2. Select <strong class="text-white">"Send Money"</strong> or <strong class="text-white">"Make Payment"</strong></p>
+                <p>3. Account Number: <span class="font-mono text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded">01700000000</span></p>
+                <p>4. Enter exact price amount and complete the transaction.</p>
+            </div>
+
+            <!-- Transaction Submit Form -->
+            <form id="paymentForm" onsubmit="handlePaymentSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Sender Mobile Number / Crypto Address</label>
+                    <input type="text" required placeholder="017XXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm font-mono text-cyan-300 focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Transaction ID (TrxID / Hash)</label>
+                    <input type="text" required placeholder="9J87X1A2B3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm font-mono text-cyan-300 uppercase focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 font-bold py-2.5 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20 text-white">
+                    Confirm & Submit Payment <i class="fa-solid fa-check-circle ml-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const bgWallpapers = [
+            'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1530319067432-f2a729c03db5?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1600&q=80'
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const randomImg = bgWallpapers[Math.floor(Math.random() * bgWallpapers.length)];
+            document.getElementById('dynamicBody').style.backgroundImage = `url('${randomImg}')`;
+        });
+
+        // Mobile Hamburger Menu Toggle Function
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = "fa-solid fa-xmark";
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = "fa-solid fa-bars";
+            }
+        }
+
+        function updatePhonePreview() {
+            const selector = document.getElementById('modelSelector');
+            const selectedOption = selector.options[selector.selectedIndex];
+            
+            const card = document.getElementById('previewCard');
+            const img = document.getElementById('previewImg');
+            const title = document.getElementById('previewTitle');
+            const price = document.getElementById('previewPrice');
+
+            if (selector.value === "") {
+                card.classList.add('hidden');
+            } else {
+                img.src = selectedOption.getAttribute('data-img');
+                title.textContent = selectedOption.textContent.split(' : ')[0];
+                price.textContent = selectedOption.getAttribute('data-price');
+                card.classList.remove('hidden');
+            }
+        }
+
+        // Dashboard Modal Controls
+        function openDashboardModal() {
+            document.getElementById('dashboardModal').classList.remove('hidden');
+        }
+
+        function closeDashboardModal() {
+            document.getElementById('dashboardModal').classList.add('hidden');
+        }
+
+        // Auth Controls
+        function openAuthModal(tab) {
+            document.getElementById('authModal').classList.remove('hidden');
+            switchTab(tab);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginBtn = document.getElementById('loginTabBtn');
+            const registerBtn = document.getElementById('registerTabBtn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginBtn.className = "flex-1 py-2 font-bold text-sm border-b-2 border-cyan-400 text-cyan-400";
+                registerBtn.className = "flex-1 py-2 font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-200";
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerBtn.className = "flex-1 py-2 font-bold text-sm border-b-2 border-cyan-400 text-cyan-400";
+                loginBtn.className = "flex-1 py-2 font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-200";
+            }
+        }
+
+        // Order Modal Controls
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            closeOrderModal();
+            openPaymentModal();
+        }
+
+        // Step 4: Payment Modal Controls
+        function openPaymentModal() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            const btns = document.querySelectorAll('.pay-method-btn');
+            btns.forEach(btn => btn.className = "pay-method-btn border border-slate-800 bg-slate-950 text-slate-400 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1");
+
+            const selectedBtn = document.getElementById(`btn-${method}`);
+            const instructions = document.getElementById('paymentInstructions');
+
+            if (method === 'bkash') {
+                selectedBtn.className = "pay-method-btn border border-pink-500/50 bg-pink-500/10 text-pink-300 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1";
+                instructions.innerHTML = `
+                    <p class="font-bold text-pink-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> bKash Payment Instructions:</p>
+                    <p>1. Go to your bKash Mobile Menu or App</p>
+                    <p>2. Select <strong class="text-white">"Send Money"</strong></p>
+                    <p>3. Number: <span class="font-mono text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded">01700000000</span></p>
+                    <p>4. Enter exact model price and submit TrxID below.</p>
+                `;
+            } else if (method === 'nagad') {
+                selectedBtn.className = "pay-method-btn border border-orange-500/50 bg-orange-500/10 text-orange-300 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1";
+                instructions.innerHTML = `
+                    <p class="font-bold text-orange-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Nagad Payment Instructions:</p>
+                    <p>1. Open your Nagad App or Dial *167#</p>
+                    <p>2. Select <strong class="text-white">"Send Money"</strong></p>
+                    <p>3. Number: <span class="font-mono text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded">01700000000</span></p>
+                    <p>4. Enter amount and submit Transaction ID.</p>
+                `;
+            } else if (method === 'rocket') {
+                selectedBtn.className = "pay-method-btn border border-purple-500/50 bg-purple-500/10 text-purple-300 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1";
+                instructions.innerHTML = `
+                    <p class="font-bold text-purple-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Rocket Payment Instructions:</p>
+                    <p>1. Open Rocket App or Dial *322#</p>
+                    <p>2. Select <strong class="text-white">"Send Money"</strong></p>
+                    <p>3. Number: <span class="font-mono text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded">017000000004</span></p>
+                `;
+            } else if (method === 'usdt') {
+                selectedBtn.className = "pay-method-btn border border-emerald-500/50 bg-emerald-500/10 text-emerald-300 rounded-xl p-2.5 text-center text-xs font-bold transition flex flex-col items-center gap-1";
+                instructions.innerHTML = `
+                    <p class="font-bold text-emerald-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> USDT TRC20 Crypto Payment:</p>
+                    <p>1. Network: <strong class="text-white">TRC20 (TRON)</strong></p>
+                    <p>2. Wallet: <span class="font-mono text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded text-[11px] break-all">TYx87A...921KzQ</span></p>
+                    <p>3. Paste transaction Hash / TXID below after sending.</p>
+                `;
+            }
+        }
+
+        function handlePaymentSubmit(e) {
+            e.preventDefault();
+            alert('🎉 Order & Payment Info Submitted Successfully!\nYour unlocking request is now pending verification. Check live status from your Dashboard.');
+            closePaymentModal();
+        }
+
+        // Outside Click & Escape Listeners
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'authModal') closeAuthModal();
+            if (e.target.id === 'orderModal') closeOrderModal();
+            if (e.target.id === 'dashboardModal') closeDashboardModal();
+            if (e.target.id === 'paymentModal') closePaymentModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeOrderModal();
+                closeDashboardModal();
+                closePaymentModal();
+            }
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
+    <script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const forms = document.querySelectorAll('form');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); // পেজ রিফ্রেশ হওয়া আটকাবে
+
+            // ফর্মের সব ইনপুট রিড করা
+            const inputs = Array.from(form.querySelectorAll('input, select'));
+            
+            let model = 'iPhone Device';
+            let imei = 'N/A';
+            let phone = '';
+            let trxId = 'N/A';
+
+            inputs.forEach(el => {
+                const val = el.value.trim();
+                const ph = (el.placeholder || '').toLowerCase();
+                const idName = (el.id || el.name || '').toLowerCase();
+
+                if (el.tagName === 'SELECT') {
+                    if (val) model = val;
+                } else if (ph.includes('imei') || idName.includes('imei') || val.length === 15) {
+                    imei = val;
+                } else if (ph.includes('phone') || idName.includes('phone') || idName.includes('mobile') || val.startsWith('01')) {
+                    phone = val;
+                } else if (ph.includes('trx') || idName.includes('trx') || ph.includes('trans')) {
+                    trxId = val;
+                }
+            });
+
+            // ফোন নম্বর চেক
+            const bdPhoneRegex = /^(?:\+88)?01[3-9]\d{8}$/;
+            if (!phone || !bdPhoneRegex.test(phone)) {
+                alert('❌ অনুগ্রহ করে একটি সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01712345678)');
+                return;
+            }
+
+            // ব্যাকএন্ডে ডাটা পাঠানো
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model, imei, phone, trxId })
+                });
+
+                if (res.ok) {
+                    alert('✅ Order Submitted Successfully!');
+                    form.reset();
+                } else {
+                    alert('❌ Submit হতে সমস্যা হয়েছে!');
+                }
+            } catch (err) {
+                alert('❌ Server Error!');
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
+</body>
+</html>
+
